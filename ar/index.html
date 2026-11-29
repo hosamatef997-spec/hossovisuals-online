@@ -205,7 +205,10 @@
   .ailab .count span{font:500 10.5px var(--mono);letter-spacing:.16em;color:var(--muted)}
   .reelrow{position:absolute;left:68%;top:52%;width:0;height:0;transform-style:preserve-3d;transform-origin:0 0}
   .ai-dive{position:absolute;inset:0;z-index:80;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 20%,#0e1730,#05080f 70%)}
-  @media (max-width:900px){.ai-dive{display:none}}
+  .ai-next{position:absolute;inset:0;z-index:70;pointer-events:none;visibility:hidden;opacity:0}
+  .ai-next .an-in{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 50%;overflow:hidden}
+  @media (min-width:901px){#ai{z-index:2}#journey{margin-top:-100vh;z-index:0}}
+  @media (max-width:900px){.ai-dive,.ai-next{display:none}}
   .aireel{position:absolute;width:250px;height:444px;left:-125px;top:-222px;border-radius:28px;padding:9px;background:#0b0c10;opacity:0;will-change:transform,opacity,filter;
     box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08)}
   .aireel video{width:100%;height:100%;object-fit:cover;border-radius:20px;background:#111}
@@ -680,7 +683,7 @@
     <h2 class="big">بصنع <span class="g">حكايات</span> سينمائية</h2>
     <p>مطاعم وكافيهات، والطريق اللي وصّلني هنا.</p>
     <div class="count"><b id="deckN">01</b>/ 14</div>
-    <a href="../khadamat/" class="btn-line" style="margin-top:26px">الخدمات والأسعار ↗</a>
+    <a href="../khadamat/" class="btn-line" style="margin-top:26px">All services &amp; prices ↗</a>
   </div>
   <div class="stack" id="stack">
     <article class="card"><video data-src="../assets/more/cafe.mp4" poster="../assets/more/cafe.jpg" muted playsinline preload="none" data-list="../assets/more/cafe.mp4,../assets/more/cod1.mp4,../assets/more/cod2.mp4,../assets/more/cod3.mp4,../assets/more/cod4.mp4,../assets/more/cod5.mp4"></video><div class="meta"><small>01 · كافيه</small><h3>COD Coffee</h3><p>ست أفلام من كافيه واحد.</p></div></article>
@@ -747,6 +750,7 @@
     <span class="hud" style="left:62%;top:76%">◎ سكريبت · صوت · مونتاج</span>
   </div>
   <div class="ai-dive" id="aiDive"></div>
+  <div class="ai-next" id="aiNext" aria-hidden="true"><div class="journey an-in"></div></div>
   <div class="reelrow" id="reelrow">
     <div class="aireel"><video data-src="../assets/ai-reels/hosso-studio.mp4" poster="../assets/ai-reels/hosso-studio.jpg" muted loop playsinline preload="none"></video><span class="badge">معمول بالـ AI</span></div>
     <div class="aireel"><video data-src="../assets/ai-reels/omni.mp4" poster="../assets/ai-reels/omni.jpg" muted loop playsinline preload="none"></video><span class="badge">أخبار AI</span></div>
@@ -774,7 +778,7 @@
       <span class="scene">المشهد 05 · تكنولوجيا الذكاء الاصطناعي</span>
       <h2 class="big">بالـ <span class="g">AI،</span><br><span class="thin">وبإيد صنايعي.</span></h2>
       <div class="chips">
-        <div class="chip glass"><i>✦</i><div><b>فيديو وصور بالـ AI</b><span>أحدث الأدوات بمستوى احترافي.</span></div></div>
+        <div class="chip glass"><i>✦</i><div><b>AI video &amp; images</b><span>أحدث الأدوات بمستوى احترافي.</span></div></div>
         <div class="chip glass"><i>⚡</i><div><b>مشروع كامل جاهز</b><span>سكريبت وصوت ومونتاج، تستلمه كامل.</span></div></div>
         <div class="chip glass"><i>◎</i><div><b>فاهم تكنولوجيا بجد</b><span>أي أداة جديدة بتعلّمها وبشتغل بيها.</span></div></div>
       </div>
@@ -1016,6 +1020,16 @@ ScrollTrigger.matchMedia({
   //  .38 → .55 the whole frame pulls back into depth and tilts away, copy switches
   //  .5 → 1    a 3D row of reels made with AI slides past; the one in the middle is sharp and lit
   const reels = $$('#reelrow .aireel'), RN = reels.length;
+  // the next scene inside the last phone: a still copy of scene 06 as it looks when it starts
+  const nx = $('#aiNext'), nxIn = nx.firstElementChild, scr = reels[RN - 1].querySelector('video');
+  const diveScale = () => Math.max(innerWidth / scr.offsetWidth, innerHeight / scr.offsetHeight) * 1.04;
+  const syncNext = () => { if (!lab) return; const on = lab.time() > 1.59; nx.style.visibility = on ? 'visible' : 'hidden'; if (!on) return;
+    if (!nxIn.childElementCount) { const c = $('#journey').cloneNode(true); c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); nxIn.append(...c.childNodes); }
+    const r = scr.getBoundingClientRect(), h = $('#ai').getBoundingClientRect(), k = r.width / scr.offsetWidth, W = h.width, H = h.height;
+    const t = Math.min(1, Math.max(r.width / W, r.height / H)); // the page grows with the phone, then holds at full size while the screen opens out
+    nxIn.style.transform = `translate(${r.left + r.width / 2 - h.left - W / 2}px,${r.top + r.height / 2 - h.top - H / 2}px) scale(${t})`;
+    nx.style.clipPath = `inset(${r.top - h.top}px ${h.right - r.right}px ${h.bottom - r.bottom}px ${r.left - h.left}px round ${20 * k}px)`; };
+  let lab;
   const placeReels = q => { // q: 0 → 1 travel of the row
     const f = q * (RN - 1);
     reels.forEach((r, i) => { const k = i - f, ak = Math.abs(k);
@@ -1023,8 +1037,9 @@ ScrollTrigger.matchMedia({
       r.style.filter = `blur(${Math.min(ak * 2.2, 8).toFixed(1)}px) brightness(${Math.max(1 - ak * .22, .35).toFixed(2)})`;
       r.style.zIndex = 50 - Math.round(ak * 10); r.classList.toggle('on', ak < .5); }); };
   placeReels(0);
-  const lab = gsap.timeline({ scrollTrigger: { trigger: '#ai', start: 'top top', end: '+=660%', pin: true, scrub: true,
-      onUpdate: s => { placeReels(gsap.utils.clamp(0, 1, (s.progress * 1.9 - .5) / .9)); dockToasts(s.progress * 1.9); } } })
+  lab = gsap.timeline({ scrollTrigger: { trigger: '#ai', start: 'top top', end: '+=660%', pin: true, scrub: true, invalidateOnRefresh: true,
+      onLeave: () => gsap.set('#ai', { autoAlpha: 0 }), onEnterBack: () => gsap.set('#ai', { autoAlpha: 1 }),
+      onUpdate: s => { placeReels(gsap.utils.clamp(0, 1, (s.progress * 1.9 - .5) / .9)); dockToasts(s.progress * 1.9); syncNext(); } } })
     .fromTo('#aiPro', { clipPath: 'inset(0 0 0 88%)' }, { clipPath: 'inset(0 0 0 14%)', ease: 'none', duration: .38 }, 0)
     .fromTo(['#aiCut', '#aiScan'], { left: '88%' }, { left: '14%', ease: 'none', duration: .38 }, 0)
     .fromTo('#ba .hud', { opacity: 0, x: 20 }, { opacity: 1, x: 0, stagger: .05, duration: .08 }, .12)
@@ -1045,8 +1060,8 @@ ScrollTrigger.matchMedia({
     // dive: everything else leaves, the last phone grows until the screen is inside it, then the next scene starts in the dark
     .to(['#ai .toast', '#igh', '#aiC'], { opacity: 0, duration: .06 }, 1.56)
     .to('#reelrow .aireel:not(:last-child)', { opacity: 0, duration: .05 }, 1.56)
-    .fromTo('#reelrow', { scale: 1 }, { scale: 9, ease: 'power2.in', duration: .3 }, 1.58)
-    .fromTo('#aiDive', { opacity: 0 }, { opacity: 1, ease: 'power1.in', duration: .1 }, 1.78)
+    .fromTo('#reelrow', { scale: 1, left: '68%', top: '52%' }, { scale: () => diveScale(), left: '50%', top: '50%', ease: 'power2.in', duration: .3 }, 1.58)
+    .fromTo('#aiNext', { opacity: 0 }, { opacity: 1, ease: 'none', duration: .05 }, 1.6)
     .to({}, { duration: .001 }, 1.9); // total length 1.9 = whole pinned scroll
 
   // 06 · 3D map: path draws, the camera glides over the plane, signs stand up
