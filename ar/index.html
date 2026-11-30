@@ -207,8 +207,8 @@
   .ai-dive{position:absolute;inset:0;z-index:80;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 20%,#0e1730,#05080f 70%)}
   .ai-next{position:absolute;inset:0;z-index:70;pointer-events:none;visibility:hidden;opacity:0}
   .ai-next .an-in{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 50%;overflow:hidden}
-  @media (min-width:901px){#ai{z-index:2}#journey{margin-top:-100vh;z-index:0}}
-  @media (max-width:900px){.ai-dive,.ai-next{display:none}}
+  #ai{z-index:2}#journey{margin-top:-100vh;z-index:0}
+  @media (max-width:900px){.ai-dive{display:none}}
   .aireel{position:absolute;width:250px;height:444px;left:-125px;top:-222px;border-radius:28px;padding:9px;background:#0b0c10;opacity:0;will-change:transform,opacity,filter;
     box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08)}
   .aireel video{width:100%;height:100%;object-fit:cover;border-radius:20px;background:#111}
@@ -232,7 +232,6 @@
   .bill b{display:block;margin-top:8px}.bill p{font-size:13px;color:var(--muted);max-width:220px;margin:4px auto 0}
   .bill::after{content:"";display:block;width:2px;height:40px;margin:8px auto 0;background:linear-gradient(rgba(217,180,106,.35),var(--gold))}
   .bill::before{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
-  @media (max-width:900px){.bill::before{display:none}}
   /* landmarks standing on the route: Egypt at the start, UAE at the end; they rise out of the ground */
   .lm{position:absolute;z-index:7;transform:translate(-50%,-100%);pointer-events:none;opacity:0}
   .lm .pcard{display:flex;gap:12px;align-items:center;padding:10px 16px 10px 10px;border-radius:16px;background:rgba(10,16,32,.88);border:1px solid rgba(217,180,106,.35);backdrop-filter:blur(10px);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.03) inset;white-space:nowrap;transform-origin:50% 100%}
@@ -269,9 +268,6 @@
   .wd-snd{position:static;margin-left:auto}
   .wd-bar{position:absolute;left:calc(max(40px,calc((100vw - var(--wrap))/2 + 40px)) + min(58vw,1000px) + 5vw);width:min(16vw,260px);top:calc(54% + min(16vw,260px)*.889 + 24px);text-align:center}
   .wd-bar .lbl{font:500 10px var(--mono);letter-spacing:.22em;color:var(--gold)}
-  @media (max-width:900px){.wed{height:auto;padding:14vh var(--pad) 10vh;display:flex;flex-direction:column;gap:14px}
-    .wed .mk-title{position:relative;top:auto;margin-bottom:10px}.wd-main,.wd-side,.wd-bar,.wd-info{display:none}
-    .wd-c{position:relative;width:100%;aspect-ratio:16/9}.wd-c.main figcaption{opacity:1}}
 
   /* ========== 03 · one wide film ========== */
   .story-wide{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#000}
@@ -349,29 +345,13 @@
     .story-text{position:relative;top:auto;transform:none}
     .tunnel .mob{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:30px var(--pad) 0}
     .tunnel .mob img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
-    .deck{padding:14vh 0}.deck .left{position:relative;left:auto;top:auto;transform:none;padding:0 var(--pad);max-width:none}
-    .stack{position:relative;left:auto;top:auto;width:auto;height:auto;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px var(--pad);transform-style:flat}
-    .card{position:relative;left:auto;top:auto;flex:none;width:56vw;scroll-snap-align:center;transition:none}
     .card.on{box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 2px var(--gold),0 0 40px rgba(217,180,106,.3)}
     .card .meta{padding:16px}.card .meta h3{font-size:19px}.card .meta p{font-size:12px;line-height:1.4}
-    .ailab{padding:14vh 0;display:flex;flex-direction:column}.ailab .copy{order:-1}
-    .ba{position:relative;height:60vh;margin-top:20px}.ba .hud,.ba .lab{display:none}
-    .ba .pro{clip-path:inset(0 0 0 50%)!important}.ba .cut,.ba .scan{left:50%!important}
-    .ailab .copy{position:relative;left:auto;top:auto;transform:none;padding:0 var(--pad);width:auto}
-    .ailab .beatA,.ailab .beatB{position:relative;top:auto;transform:none;opacity:1;margin-bottom:30px}
-    .reelrow{position:relative;left:auto;top:auto;width:auto;height:auto;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px var(--pad);transform-style:flat}
-    .aireel{position:relative;left:auto;top:auto;flex:none;width:62vw;height:110vw;opacity:1;scroll-snap-align:center}
-    .journey{padding:14vh 0;overflow:hidden}.journey .head{position:relative;top:0}.lm{display:none}
-    .journey .map{display:block;position:relative;left:0;top:0;margin:26px 0 0;transform-origin:0 0;-webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,#000 50%,transparent 90%);mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,#000 50%,transparent 90%)}
-    .journey .gps-hud{display:grid;position:relative;left:auto;top:auto;margin:22px var(--pad) 0;width:max-content}
-    .bill{position:relative;left:auto!important;top:auto!important;transform:none;opacity:1;margin:28px auto 0}
-    .bill::after{display:none}
-    .journey .nums{position:relative;bottom:auto;margin-top:40px;gap:18px;flex-wrap:wrap}.journey .nums b{font-size:30px}
     .wall .grid{width:1500px;margin:-950px 0 0 -750px}
     .qfield{height:auto;display:grid;gap:14px}.q,.q.far,.q.mid{position:relative;left:auto!important;top:auto!important;width:auto;scale:1;filter:none;opacity:1}
-    .end{opacity:1}.light{background:radial-gradient(circle at 50% 45%,#fff6e0 0%,#f3d79a 40%,#d9b46a 100%)}.light .core,.rings{display:none}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+
 
   /* ===== 05b · RUN BY CLAUDE: the page turns into the Instagram profile ===== */
   .igrun{position:relative;padding:16vh 6vw 18vh;display:grid;grid-template-columns:minmax(300px,420px) minmax(520px,640px);gap:6vw;align-items:center;justify-content:center;perspective:1400px;overflow:hidden}
@@ -414,7 +394,7 @@
   .toast i svg{width:18px;height:18px}
   .toast small{display:block;font:500 9.5px var(--mono);letter-spacing:.14em;color:var(--gold);margin-bottom:2px}
   .toast.t1{left:-90px;top:22%}.toast.t2{right:-70px;top:44%}.toast.t3{left:-60px;bottom:16%}
-  @media (max-width:900px){.igrun{grid-template-columns:1fr;padding:12vh 5vw}.toast{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;margin:10px 0}.ig .top{gap:16px}.ig .av{width:76px;height:76px}.ig .stats{gap:14px}}
+  @media (max-width:900px){.igrun{grid-template-columns:1fr;padding:12vh 5vw}.igrun .toast{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;margin:10px 0}.ig .top{gap:16px}.ig .av{width:76px;height:76px}.ig .stats{gap:14px}}
 
   /* AI LAB · beat C: the scene turns into the Instagram profile, run by Claude */
   .ailab .beatC{position:absolute;left:0;top:calc(50% + 66px);transform:translateY(-50%);width:100%;opacity:0}
@@ -447,8 +427,6 @@
   .ailab .toast::before{content:"";position:absolute;right:100%;top:50%;width:var(--wl,0px);height:1px;background:linear-gradient(270deg,var(--gold),rgba(217,180,106,.12))}
   .ailab .toast::after{content:"";position:absolute;top:50%;right:calc(100% + var(--wl,0px) - 3px);width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
   .ailab .toast .tw::after{content:"\258D";color:var(--gold);margin-left:1px;animation:liveDot 1s steps(1) infinite}
-  @media (max-width:900px){.igh{position:relative;left:auto;top:auto;opacity:1;padding:0 var(--pad);margin-bottom:26px;order:-2}.igh .av{width:70px;height:70px}.igh .handle{font-size:17px;flex-wrap:wrap}
-    .ailab .beatC{position:relative;top:auto;transform:none;opacity:1;margin-bottom:30px}.ailab .toast{display:none}}
 
   /* ========== 03 STORY · chapters: real photos stack into depth, real numbers count up ========== */
   .story{position:relative;height:100vh;overflow:hidden;background:radial-gradient(ellipse at 30% 50%,#0f1830,#05080f 70%);perspective:1200px}
@@ -566,11 +544,6 @@
   .mk-btsbar .lbl{font:500 10px var(--mono);letter-spacing:.22em;color:var(--gold)}
   .mk-btsbar .ticks{display:flex;justify-content:center;gap:10px;margin-top:8px;font:500 9.5px var(--mono);color:var(--muted)}
   .mk-btsbar .ticks span.on{color:var(--gold)}
-  @media (max-width:900px){
-    .making{height:auto;padding:14vh var(--pad) 10vh;display:flex;flex-direction:column;gap:28px}
-    .mk-title,.mk-final,.mk-bts{position:relative;left:auto;right:auto;top:auto;transform:none;width:100%}
-    .mk-stack{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}.mk-b{position:relative;aspect-ratio:9/16;opacity:1}
-    .mk-facts{gap:20px}.mk-facts p{margin-left:0;width:100%}}
 
   /* story = on-camera videos (9:16) */
   #story .st-photos{width:min(17vw,280px);aspect-ratio:9/16;left:calc(max(40px,calc((100vw - var(--wrap))/2 + 40px)) + 13vw)}
@@ -614,7 +587,58 @@
 
   /* phone: each on-camera video sits right above its own chapter text */
   @media (max-width:900px){#story{display:flex;flex-direction:column;gap:18px}#story .st-photos,#story .st-copy{display:contents}#story .stp{position:relative!important;width:72vw!important;margin:26px auto 0;aspect-ratio:9/16;opacity:1!important;transform:none!important;filter:none!important}#story .stc{position:relative;opacity:1!important;transform:none!important;margin:0 auto;width:100%}#story .st-snd{display:none}#story .st-final{order:99;margin-top:40px}#story .stp:nth-of-type(1){order:1}#story .stc:nth-of-type(1){order:2}#story .stp:nth-of-type(2){order:3}#story .stc:nth-of-type(2){order:4}#story .stp:nth-of-type(3){order:5}#story .stc:nth-of-type(3){order:6}#story .stp:nth-of-type(4){order:7}#story .stc:nth-of-type(4){order:8}#story .stp:nth-of-type(5){order:9}#story .stc:nth-of-type(5){order:10}#story .stp:nth-of-type(6){order:11}#story .stc:nth-of-type(6){order:12}#story .stp:nth-of-type(7){order:13}#story .stc:nth-of-type(7){order:14}#story .stp:nth-of-type(8){order:15}#story .stc:nth-of-type(8){order:16}#story .stp:nth-of-type(9){order:17}#story .stc:nth-of-type(9){order:18}}
-
+  /* ========== phone: the same pinned scenes as desktop, laid out for a portrait screen ========== */
+  @media (max-width:900px){
+    section.hero,section.deck,section.making,section.wed,section.ailab,section.journey,section.wall,section.light{height:100vh;min-height:0;padding:0}
+    /* 04 · deck: copy on top, the 3D row of cards below */
+    .deck .left{position:absolute;left:0;right:0;top:10vh;transform:none;padding:0 var(--pad);max-width:none}
+    .deck .left p{font-size:14px;margin-top:10px}.deck .count{margin-top:10px}.deck .count b{font-size:26px}
+    .stack{position:absolute;left:50%;top:66%;width:0;height:0}
+    .card{--cw:min(52vw,30vh)}
+    /* 04B · making of: final cut on top, BTS stack below */
+    .making .mk-title,.wed .mk-title{top:10vh;padding:0 var(--pad)}
+    .mk-title h2{font-size:22px}
+    .mk-final{left:var(--pad);right:var(--pad);width:auto;top:25vh;transform:none}
+    .mk-facts{margin-top:12px;gap:18px}.mk-facts b{font-size:24px}.mk-facts p{display:none}
+    .mk-bts{left:50%;top:auto;bottom:10vh;width:min(28vw,21vh);transform:translateX(-50%)}
+    .mk-btsbar{margin-top:10px}
+    /* 04W · weddings: the big frame on top, the stack below; each step the front card rises into the frame */
+    .wd-main{left:var(--pad);width:calc(100vw - var(--pad)*2);top:25vh;transform:none}
+    .wd-info{left:var(--pad);width:calc(100vw - var(--pad)*2);top:calc(25vh + (100vw - var(--pad)*2)*.5625 + 12px);gap:12px}
+    .wd-n b{font-size:24px}.wd-t{font-size:15px}
+    .wd-side{left:50%;top:auto;bottom:11vh;width:min(28vw,21vh);transform:translateX(-50%)}
+    .wd-bar{left:0;right:0;width:auto;top:auto;bottom:6vh}
+    .wd-c figcaption{font-size:11px;left:8px;bottom:8px;padding:4px 7px}
+    /* 05 · AI lab: copy on top, the reel row below, everything layered like desktop */
+    .ba .lab,.ba .hud{display:none}
+    .ailab .copy{left:var(--pad);right:var(--pad);top:10vh;transform:none;width:auto}
+    .ailab .beatA,.ailab .beatB{top:0;transform:none}
+    .ailab .beatC{top:92px;transform:none}
+    .ailab .copy .big{font-size:32px}.ailab .beatC .big{font-size:28px}
+    .ailab .copy p{font-size:13.5px;margin-top:10px}
+    .ailab .count{display:none}.ailab .beatB .btn-line{margin-top:14px!important}
+    .chips{margin-top:14px;gap:8px}.chip{padding:9px 12px}.chip span{font-size:11px}
+    .ailab .steps{gap:8px 12px;margin-top:12px}.ailab .steps li{font-size:12px;gap:8px}.ailab .steps li i{width:24px;height:24px}
+    .reelrow{left:50%;top:74%}
+    .aireel{width:38vw;height:67.5vw;left:-19vw;top:-33.75vw;border-radius:20px;padding:6px}
+    .aireel video{border-radius:15px}.aireel::before{top:11px;width:40px;height:7px;margin-left:-20px}
+    .aireel .badge{left:12px;bottom:12px;font-size:8px}
+    .igh{left:var(--pad);right:var(--pad);top:10vh;gap:12px}
+    .igh .av{width:58px;height:58px}.igh .handle{font-size:15px}.igh .handle .fb,.igh .handle .mb,.igh .bio{display:none}
+    .igh .st{gap:12px;font-size:12px;margin-top:4px}.igh .pill{margin-top:6px;font-size:11px}
+    .ailab .toast{white-space:normal;max-width:80vw;font-size:11.5px;padding:8px 10px 8px 8px}
+    .ailab .toast::before,.ailab .toast::after{display:none}
+    /* 06 · journey: the same tilted GPS map, scaled to the phone */
+    .journey .head{top:10vh;padding:0 var(--pad)}
+    .journey .gps-hud{left:var(--pad);top:25vh;padding:8px 12px}.gps-hud b{font-size:20px}
+    .journey .map{top:60%}
+    .bill{scale:.66;transform-origin:50% 100%}.bill::after{height:26px}
+    .lm .pcard{scale:.7;transform-origin:50% 100%}
+    .journey .nums{bottom:6vh;gap:14px;padding:0 var(--pad)}.journey .nums b{font-size:24px}.journey .nums span{font-size:8.5px;letter-spacing:.1em}
+    .journey .soc{display:none}
+    /* 09 · into the light */
+    .end h2{font-size:46px}
+  }
   /* ===== Arabic edition ===== */
   :root{--en:'Beiruti','Bricolage Grotesque',system-ui,sans-serif;--mono:'Beiruti','JetBrains Mono',system-ui,sans-serif}
   *{letter-spacing:0!important}
@@ -972,18 +996,24 @@ function routePoint(t) { let c = probes.get(t);
   if (!c) { c = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); c.setAttribute('r', '.5'); c.setAttribute('fill', 'none');
     const pt = jPath.getPointAtLength(jLen * t); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); jPath.parentNode.appendChild(c); probes.set(t, c); }
   const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
-function placeBills() { if (innerWidth <= 900) return; const host = $('#journey').getBoundingClientRect();
+function placeBills() { const host = $('#journey').getBoundingClientRect();
   $$('.bill').forEach(b => { const s = routePoint(+b.dataset.p); b.style.left = (s.x - host.left) + 'px'; b.style.top = (s.y - host.top - (+b.dataset.lift || 0)) + 'px'; });
   // landmarks stand on the first and last point of the route
   $$('.lm').forEach(l => { const s = routePoint(+l.dataset.p); l.style.left = (s.x - host.left) + 'px'; l.style.top = (s.y - host.top + 2) + 'px'; }); }
 
 ScrollTrigger.matchMedia({
- '(min-width: 901px)': function () {
-  if (reduce) return;
+ '(min-width: 901px)': function () { scenes(false); },
+ '(max-width: 900px)': function () { words.forEach(w => w.classList.add('lit')); scenes(true); initPhoneMotion(); }
+});
+
+// every scroll scene; phone = the same motion on a portrait layout
+function scenes(phone) {
+  if (reduce) { if (phone) { initMaking('making'); initWeddings(false); } return; }
+  if (phone) ScrollTrigger.config({ ignoreMobileResize: true });
   // 01 · camera dolly: near layers grow faster than far layers = real depth
-  gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=120%', pin: true, scrub: true } })
+  gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: phone ? '+=100%' : '+=120%', pin: true, scrub: true } })
     .to('#hWord', { scale: 1.25, yPercent: -6, opacity: .3, ease: 'none' }, 0)
-    .to('#hPerson', { scale: 1.55, yPercent: 14, ease: 'none' }, 0)
+    .to('#hPerson', { scale: phone ? 1.3 : 1.55, yPercent: phone ? 8 : 14, ease: 'none' }, 0)
     .to('#hBokeh', { scale: 2.6, opacity: 0, ease: 'none' }, 0)
     .to('#hGlow', { scale: 1.6, opacity: .35, ease: 'none' }, 0)
     .to('#hCopy', { y: -100, opacity: 0, ease: 'none', duration: .4 }, 0)
@@ -993,8 +1023,8 @@ ScrollTrigger.matchMedia({
 
   // 02 · fly into the word: the mask scales up until the video fills the screen
   gsap.set('#tMask', { transformOrigin: '46.5% 50%' });
-  gsap.timeline({ scrollTrigger: { trigger: '#through', start: 'top top', end: '+=150%', pin: true, scrub: true } })
-    .fromTo('#tMask', { scale: 1 }, { scale: 60, ease: 'power2.in', duration: 1 }, 0)
+  gsap.timeline({ scrollTrigger: { trigger: '#through', start: phone ? 'center center' : 'top top', end: phone ? '+=90%' : '+=150%', pin: true, scrub: true } })
+    .fromTo('#tMask', { scale: 1 }, { scale: phone ? 30 : 60, ease: 'power2.in', duration: 1 }, 0)
     // fade the mask away at the end, so no edge of a letter is left on screen (phone sizes land on a letter edge)
     .to('#tMask', { opacity: 0, ease: 'none', duration: .2 }, .72)
     .to('#tAfter', { opacity: 1, duration: .25 }, .78);
@@ -1011,7 +1041,7 @@ ScrollTrigger.matchMedia({
     $('#deckN').textContent = String(clamp(Math.round(f) + 1, 1, N)).padStart(2, '0');
     cards.forEach((c, i) => { const v = c.querySelector('video'), ak = Math.abs(i - f); if (!v || !v.src) return; if (ak < .6) v.play().catch(() => {}); else v.pause(); }); };
   placeDeck(0);
-  ScrollTrigger.create({ trigger: '#work', start: 'top top', end: '+=' + N * 70 + '%', pin: true, scrub: true, onUpdate: s => placeDeck(s.progress * (N - 1)) });
+  ScrollTrigger.create({ trigger: '#work', start: 'top top', end: '+=' + N * (phone ? 40 : 70) + '%', pin: true, scrub: true, onUpdate: s => placeDeck(s.progress * (N - 1)) });
 
   initMaking('making'); initWeddings(true); // 04B · the making of (created here so pins stay in page order)
 
@@ -1033,7 +1063,7 @@ ScrollTrigger.matchMedia({
   const placeReels = q => { // q: 0 → 1 travel of the row
     const f = q * (RN - 1);
     reels.forEach((r, i) => { const k = i - f, ak = Math.abs(k);
-      r.style.transform = `translate3d(${k * 230}px,${ak * 18}px,${-ak * 260}px) rotateY(${-k * 22}deg)`;
+      r.style.transform = `translate3d(${k * r.offsetWidth * .92}px,${ak * 18}px,${-ak * 260}px) rotateY(${-k * 22}deg)`;
       r.style.filter = `blur(${Math.min(ak * 2.2, 8).toFixed(1)}px) brightness(${Math.max(1 - ak * .22, .35).toFixed(2)})`;
       r.style.zIndex = 50 - Math.round(ak * 10); r.classList.toggle('on', ak < .5); }); };
   placeReels(0);
@@ -1060,16 +1090,18 @@ ScrollTrigger.matchMedia({
     // dive: everything else leaves, the last phone grows until the screen is inside it, then the next scene starts in the dark
     .to(['#ai .toast', '#igh', '#aiC'], { opacity: 0, duration: .06 }, 1.56)
     .to('#reelrow .aireel:not(:last-child)', { opacity: 0, duration: .05 }, 1.56)
-    .fromTo('#reelrow', { scale: 1, left: '68%', top: '52%' }, { scale: () => diveScale(), left: '50%', top: '50%', ease: 'power2.in', duration: .3 }, 1.58)
+    .fromTo('#reelrow', { scale: 1, left: phone ? '50%' : '68%', top: phone ? '74%' : '52%' }, { scale: () => diveScale(), left: '50%', top: '50%', ease: 'power2.in', duration: .3 }, 1.58)
     .fromTo('#aiNext', { opacity: 0 }, { opacity: 1, ease: 'none', duration: .05 }, 1.6)
     .to({}, { duration: .001 }, 1.9); // total length 1.9 = whole pinned scroll
 
   // 06 · 3D map: path draws, the camera glides over the plane, signs stand up
+  const mapT = p => (phone ? `scale(${(innerWidth / 1400 * 1.75).toFixed(3)}) ` : '') + `rotateX(${62 - p * 8}deg) rotateZ(${-6 + p * 12}deg) translateY(${-p * 60}px)`;
+  map.style.transform = mapT(0); placeBills();
   jPath.style.strokeDasharray = jLen; jPath.style.strokeDashoffset = jLen;
   ScrollTrigger.create({ trigger: '#journey', start: 'top top', end: '+=160%', pin: true, scrub: true, onUpdate: s => {
     const p = s.progress; jPath.style.strokeDashoffset = jLen * (1 - p);
     $('#gpsKm').firstChild.textContent = Math.round(2420 * (1 - p)).toLocaleString('en-US'); $('#gpsBar').style.width = (p * 100) + '%'; const pt = jPath.getPointAtLength(jLen * p); $('#jDot').setAttribute('cx', pt.x); $('#jDot').setAttribute('cy', pt.y);
-    map.style.transform = `rotateX(${62 - p * 8}deg) rotateZ(${-6 + p * 12}deg) translateY(${-p * 60}px)`;
+    map.style.transform = mapT(p);
     placeBills();
     // Egypt rises at the start and dims as you leave; the UAE rises as the line reaches Dubai
     const eg = gsap.utils.clamp(0, 1, (p + .02) / .08), ae = gsap.utils.clamp(0, 1, (p - .84) / .14);
@@ -1088,9 +1120,7 @@ ScrollTrigger.matchMedia({
   gsap.timeline({ scrollTrigger: { trigger: '#contact', start: 'top top', end: '+=180%', pin: true, scrub: true, onUpdate: s => placeRings(s.progress * 4600) } })
     .to('#core', { scale: 9, ease: 'power2.in', duration: .8 }, 0)
     .to('#end', { opacity: 1, duration: .15 }, .82);
- },
- '(max-width: 900px)': function () { words.forEach(w => w.classList.add('lit')); initMaking('making'); initWeddings(false); initPhoneMotion(); }
-});
+}
 
 
 
@@ -1137,7 +1167,7 @@ function initWeddings(desktop) {
 function initMaking(id) {
   const root = document.getElementById(id), B = [...root.querySelectorAll('.mk-b')], T = [...root.querySelectorAll('.mk-btsbar .ticks span')];
   const V = B.map(f => f.querySelector('video')), N = B.length; let inView = false, cur = 0;
-  const play = i => V.forEach((v, k) => { if ((k === i || innerWidth <= 900) && inView) { if (!v.src) v.src = v.dataset.v; v.play().catch(() => {}); } else v.pause(); });
+  const play = i => V.forEach((v, k) => { if (k === i && inView) { if (!v.src) v.src = v.dataset.v; v.play().catch(() => {}); } else v.pause(); });
   const place = p => {
     const f = clamp((p - .1) / .85, 0, 1) * N - .5;
     B.forEach((el, i) => { const k = f - i;
@@ -1150,7 +1180,7 @@ function initMaking(id) {
     const i = Math.round(clamp(f, 0, N - 1)); T.forEach((t, k) => t.classList.toggle('on', k === i));
     if (i !== cur) { cur = i; play(i); } };
   new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; play(cur); }), { threshold: .2 }).observe(root);
-  if (innerWidth > 900) {
+  {
     place(0);
     gsap.timeline({ scrollTrigger: { trigger: root, start: 'top top', end: '+=380%', pin: true, scrub: true, onUpdate: st => place(st.progress) } })
       .fromTo(root.querySelectorAll('.mk-frame'), { scale: .82, rotateY: 12, opacity: .4 }, { scale: 1, rotateY: 0, opacity: 1, duration: .12 }, 0)
@@ -1179,9 +1209,11 @@ function playToasts() {
       if (f >= 30) { clearInterval(id); n.textContent = full; } }, 40); tTimers.push(id); });
 }
 function dockToasts(t) {
-  if (innerWidth <= 900 || !toasts.length) return;
+  if (!toasts.length) return;
   const all = $$('#reelrow .aireel'), ph = all[all.length - 1];
-  if (ph) { const r = ph.getBoundingClientRect(), host = $('#ai').getBoundingClientRect(), edge = r.right - host.left;
+  if (ph && innerWidth <= 900) { const r = ph.getBoundingClientRect(), host = $('#ai').getBoundingClientRect();
+    toasts.forEach((el, i) => { el.style.left = (host.width - el.offsetWidth) / 2 + 'px'; el.style.right = 'auto'; el.style.top = (r.top - host.top + r.height * (.2 + i * .3) - el.offsetHeight / 2) + 'px'; }); }
+  else if (ph) { const r = ph.getBoundingClientRect(), host = $('#ai').getBoundingClientRect(), edge = r.right - host.left;
     toasts.forEach((el, i) => { const x = Math.max(edge + 14, Math.min(edge + 46, host.width - el.offsetWidth - 28));
       el.style.left = x + 'px'; el.style.right = 'auto'; el.style.top = (r.top - host.top + r.height * (.2 + i * .3) - el.offsetHeight / 2) + 'px'; el.style.setProperty('--wl', (x - edge) + 'px'); }); }
   if (t >= 1.37 && !tPlayed) { tPlayed = true; playToasts(); }
@@ -1196,42 +1228,7 @@ function dockToasts(t) {
 // PHONE · light scroll motion: short pins only where it matters, everything else reveals as it comes in
 function initPhoneMotion() {
   if (reduce) return;
-  ScrollTrigger.config({ ignoreMobileResize: true });
-  // 01 · hero: a soft zoom as you start scrolling
-  gsap.to('#hPerson', { scale: 1.16, yPercent: 5, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
-  gsap.to('#hWord', { scale: 1.14, opacity: .35, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
-  // 02 · CINEMA: a short pin, the word flies open into the film
-  gsap.set('#tMask', { transformOrigin: '46.5% 50%' });
-  gsap.timeline({ scrollTrigger: { trigger: '#through', start: 'center center', end: '+=90%', pin: true, scrub: true } })
-    .fromTo('#tMask', { scale: 1 }, { scale: 30, ease: 'power2.in', duration: 1 }, 0)
-    .to('#tMask', { opacity: 0, ease: 'none', duration: .2 }, .74)
-    .to('#tAfter', { opacity: 1, duration: .25 }, .78);
-  // a horizontal strip that moves with the vertical scroll; the card in the middle is sharp, lit and playing
-  const strip = (el, cards, play) => { const rtl = getComputedStyle(el).direction === 'rtl'; el.style.scrollSnapType = 'none';
-    const focus = () => { const c = el.getBoundingClientRect(), mid = c.left + c.width / 2;
-      const D = cards.map(card => { const r = card.getBoundingClientRect(); return Math.min(Math.abs(r.left + r.width / 2 - mid) / r.width, 1.5); }), best = D.indexOf(Math.min(...D));
-      cards.forEach((card, i) => { const d = D[i];
-        card.style.transform = `scale(${(1 - d * .1).toFixed(3)})`; card.style.filter = `brightness(${(1 - d * .4).toFixed(2)})`; card.classList.toggle('on', i === best);
-        const v = card.querySelector('video'); if (play && v) { if (i === best) { if (!v.getAttribute('src')) v.src = v.dataset.src || v.dataset.v; v.play().catch(() => {}); } else v.pause(); } }); };
-    return p => { el.scrollLeft = (rtl ? -1 : 1) * p * (el.scrollWidth - el.clientWidth); focus(); const i = cards.findIndex(c => c.classList.contains('on')); if (el.id === 'stack' && i >= 0) $('#deckN').textContent = String(i + 1).padStart(2, '0'); }; };
-  // 04 · my work: pinned, the 14 cards slide past as you scroll
-  const deck = strip($('#stack'), $$('#stack .card'), true);
-  ScrollTrigger.create({ trigger: '#work', start: 'bottom bottom', end: '+=' + $$('#stack .card').length * 26 + '%', pin: true, scrub: true, onUpdate: s => deck(s.progress), onRefresh: s => deck(s.progress) });
-  // 05 · reels made with AI: the strip drifts with the scroll (no pin)
-  const ai = strip($('#reelrow'), $$('#reelrow .aireel'), false);
-  ScrollTrigger.create({ trigger: '#reelrow', start: 'top 85%', end: 'bottom 15%', scrub: true, onUpdate: s => ai(s.progress) });
-  // 04W · weddings: each film slides in from the side
-  $$('#weddings .wd-c').forEach((el, i) => gsap.fromTo(el, { xPercent: i % 2 ? -45 : 45, opacity: 0, rotateY: i % 2 ? 14 : -14 },
-    { xPercent: 0, opacity: 1, rotateY: 0, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 55%', scrub: true } }));
-  // 06 · journey: the GPS map fits the phone, the route draws and the km count down as you scroll
-  const mp = $('#map'), fit = () => { const sc = innerWidth / 1400 * 1.3; mp.style.transform = `translateX(${-(1400 * sc - innerWidth) / 2}px) scale(${sc})`; mp.style.marginBottom = (900 * sc - 900) + 'px'; };
-  fit(); addEventListener('resize', fit);
-  jPath.style.strokeDasharray = jLen; jPath.style.strokeDashoffset = jLen;
-  ScrollTrigger.create({ trigger: mp, start: 'top 85%', end: 'bottom 45%', scrub: true, onUpdate: s => { const p = s.progress;
-    jPath.style.strokeDashoffset = jLen * (1 - p); const pt = jPath.getPointAtLength(jLen * p); $('#jDot').setAttribute('cx', pt.x); $('#jDot').setAttribute('cy', pt.y);
-    $('#gpsKm').firstChild.textContent = Math.round(2420 * (1 - p)).toLocaleString('en-US'); $('#gpsBar').style.width = (p * 100) + '%'; } });
-  // everything else: titles, numbers and cards rise in as they arrive
-  const rise = $$('.scene, h2.big, .tb-nums > div, .cg-card, .mk-final, .mk-b, .journey .nums > div, .bill, .igh, .ailab .beatC, .light .wrap > *').filter(el => el.getBoundingClientRect().top > innerHeight);
+  const rise = $$('.float-q .head > *, .tb-nums > div, .cg-card, .color .scene, .color h2.big').filter(el => el.getBoundingClientRect().top > innerHeight);
   gsap.set(rise, { opacity: 0, y: 40 });
   ScrollTrigger.batch(rise, { start: 'top 92%', once: true, onEnter: els => gsap.to(els, { opacity: 1, y: 0, stagger: .08, duration: .7, ease: 'power2.out' }) });
 }
@@ -1246,7 +1243,7 @@ gsap.fromTo('#color', { '--cut': '100%' }, { '--cut': '0%', ease: 'none', scroll
 // phone: story videos play when they scroll into view (desktop drives them from the pinned scene)
 if (innerWidth <= 900) { const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
     if (e.isIntersecting) { if (!v.src) v.src = v.dataset.v; v.play().catch(() => {}); } else v.pause(); }), { threshold: .35 });
-  document.querySelectorAll('#story .stp > video, .making .mk-b video').forEach(v => vio.observe(v)); }
+  document.querySelectorAll('#story .stp > video').forEach(v => vio.observe(v)); }
 addEventListener('load', () => { ScrollTrigger.refresh(); placeBills(); });
 addEventListener('resize', placeBills);
 </script>
